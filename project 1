@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca de Recursos Educacionais</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 1px solid #30363d;
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #58a6ff;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            color: #8b949e;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .content-card {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 25px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-5px);
+            border-color: #58a6ff;
+        }
+        
+        .card-title {
+            font-size: 1.6rem;
+            color: #58a6ff;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .card-description {
+            color: #8b949e;
+            margin-bottom: 20px;
+            min-height: 60px;
+        }
+        
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #8b949e;
+            font-size: 0.9rem;
+            padding-top: 15px;
+            border-top: 1px solid #30363d;
+        }
+        
+        .access-btn {
+            display: inline-block;
+            background-color: #238636;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .access-btn:hover {
+            background-color: #2ea043;
+        }
+        
+        .file-size {
+            color: #f78166;
+        }
+        
+        .updated {
+            color: #8b949e;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid #30363d;
+            margin-top: 40px;
+            color: #8b949e;
+            font-size: 0.9rem;
+        }
+        
+        .warning {
+            background-color: #1a1f29;
+            border-left: 4px solid #f78166;
+            padding: 15px;
+            margin: 25px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .warning-title {
+            color: #f78166;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: #c9d1d9;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #30363d;
+        }
+        
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+        }
+        
+        /* Ícones personalizados para categorias */
+        .category-icon {
+            font-size: 1.2rem;
+            margin-right: 8px;
+            color: #58a6ff;
+        }
+        
+        /* CSS PARA VÍDEOS - NOVO E CORRETO */
+        .video-player {
+            width: 100%;
+            height: 200px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #0d1117;
+            border: 2px solid #30363d;
+        }
+        
+        .video-player video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Remove o placeholder antigo */
+        .video-placeholder {
+            display: none;
+        }
+        
+        /* Para vídeos do YouTube também */
+        .video-player iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">MEGA FOLDERS</div>
+            <p class="subtitle">Biblioteca digital de recursos educacionais para estudantes e professores.</p>
+        </header>
+        
+        <div class="warning">
+            <div class="warning-title">AVISO IMPORTANTE</div>
+            <p>Este é um site educacional modelo criado para fins pedagógicos. Todos os conteúdos aqui apresentados são fictícios e apropriados para ambiente escolar.</p>
+        </div>
+        
+        <h2 class="section-title">NEWS:</h2>
+        
+        <div class="content-grid">
+            <!-- Card 1: Ciências Naturais COM VÍDEO -->
+            <div class="content-card">
+                <div class="video-player">
+                    <video controls width="100%">
+                        <source src="joseph.mp4.mp4" type="video/mp4">
+                        Seu navegador não suporta vídeo HTML5.
+                    </video>
+                </div>
+                <div class="card-title"><i class="fas fa-science category-icon"></i> LIZZY AND BROTHER</div>
+                <div class="card-description">Coleção de vídeos e materiais sobre biologia, química e física. Inclui experimentos, documentários e aulas interativas.</div>
+                <a href="https://t.me/Seller_miller" class="access-btn">ACESSAR CONTEÚDO</a>
+                <div class="card-meta">
+                    <span class="file-size"><i class="fas fa-hdd"></i> 12GB DE ARQUIVOS</span>
+                    <span class="updated">CONTEÚDO ATUALIZADO</span>
+                </div>
+            </div>
+            
+            <!-- Card 2: Tecnologia -->
+            <div class="content-card">
+                <div class="video-player">
+                    <video controls width="100%">
+                        <source src="zawadii video ‐ Feito com o Clipchamp.mp4" type="video/mp4">
+                        Seu navegador não suporta vídeo HTML5.
+                    </video>
+                </div>
+                <div class="card-title"><i class="fas fa-laptop-code category-icon"></i> TECNOLOGIA E PROGRAMAÇÃO</div>
+                <div class="card-description">Tutoriais de desenvolvimento web, programação em Python, JavaScript e outros recursos para aprendizado de TI.</div>
+                <a href="#" class="access-btn">ACESSAR CONTEÚDO</a>
+                <div class="card-meta">
+                    <span class="file-size"><i class="fas fa-hdd"></i> 25GB DE ARQUIVOS</span>
+                    <span class="updated">CONTEÚDO ATUALIZADO</span>
+                </div>
+            </div>
+            
+            <!-- Card 3: Inglês -->
+            <div class="content-card">
+                <div class="video-player">
+                    <video controls width="100%">
+                        <source src="joseph.mp4.mp4" type="video/mp4">
+                        Seu navegador não suporta vídeo HTML5.
+                    </video>
+                </div>
+                <div class="card-title"><i class="fas fa-language category-icon"></i> LÍNGUA INGLESA</div>
+                <div class="card-description">Recursos para aprendizado de inglês: vídeo-aulas, material de pronúncia, exercícios interativos e muito mais.</div>
+                <a href="#" class="access-btn">ACESSAR CONTEÚDO</a>
+                <div class="card-meta">
+                    <span class="file-size"><i class="fas fa-hdd"></i> 46GB DE ARQUIVOS</span>
+                    <span class="updated">CONTEÚDO ATUALIZADO</span>
+                </div>
+            </div>
+            
+            <!-- Card 4: História -->
+            <div class="content-card">
+                <div class="video-player">
+                    <video controls width="100%">
+                        <source src="joseph.mp4.mp4" type="video/mp4">
+                        Seu navegador não suporta vídeo HTML5.
+                    </video>
+                </div>
+                <div class="card-title"><i class="fas fa-history category-icon"></i> HISTÓRIA E CULTURA</div>
+                <div class="card-description">Documentários históricos, análise de eventos importantes e estudos culturais de diferentes civilizações.</div>
+                <a href="#" class="access-btn">ACESSAR CONTEÚDO</a>
+                <div class="card-meta">
+                    <span class="file-size"><i class="fas fa-hdd"></i> 69GB DE ARQUIVOS</span>
+                    <span class="updated">CONTEÚDO ATUALIZADO</span>
+                </div>
+            </div>
+            
+            <!-- Card 5: Literatura -->
+            <div class="content-card">
+                <div class="video-player">
+                    <video controls width="100%">
+                        <source src="joseph.mp4.mp4" type="video/mp4">
+                        Seu navegador não suporta vídeo HTML5.
+                    </video>
+                </div>
+                <div class="card-title"><i class="fas fa-book-open category-icon"></i> LITERATURA COMPLETA</div>
+                <div class="card-description">Análises literárias, audiolivros, vídeos sobre autores importantes e recursos para estudo de obras clássicas.</div>
+                <a href="#" class="access-btn">ACESSAR CONTEÚDO</a>
+                <div class="card-meta">
+                    <span class="file-size"><i class="fas fa-hdd"></i> 128GB DE ARQUIVOS</span>
+                    <span class="updated">CONTEÚDO ATUALIZADO</span>
+                </div>
+            </div>
+            
+            <!-- Card 6: Biologia -->
+            <div class="content-card">
+                <div class="video-player">
+                    <video controls width="100%">
+                        <source src="joseph.mp4.mp4" type="video/mp4">
+                        Seu navegador não suporta vídeo HTML5.
+                    </video>
+                </div>
+                <div class="card-title"><i class="fas fa-paw category-icon"></i> BIOLOGIA ANIMAL</div>
+                <div class="card-description">Estudos sobre comportamento animal, documentários sobre vida selvagem e ecossistemas ao redor do mundo.</div>
+                <a href="#" class="access-btn">ACESSAR CONTEÚDO</a>
+                <div class="card-meta">
+                    <span class="file-size"><i class="fas fa-hdd"></i> 27GB DE ARQUIVOS</span>
+                    <span class="updated">CONTEÚDO ATUALIZADO</span>
+                </div>
+            </div>
+            
+            <!-- Card 7: Estudantis -->
+            <div class="content-card">
+                <div class="video-player">
+                    <video controls width="100%">
+                        <source src="joseph.mp4.mp4" type="video/mp4">
+                        Seu navegador não suporta vídeo HTML5.
+                    </video>
+                </div>
+                <div class="card-title"><i class="fas fa-graduation-cap category-icon"></i> RECURSOS ESTUDANTIS</div>
+                <div class="card-description">Materiais de estudo, técnicas de aprendizagem, preparação para exames e dicas para organização acadêmica.</div>
+                <a href="#" class="access-btn">ACESSAR CONTEÚDO</a>
+                <div class="card-meta">
+                    <span class="file-size"><i class="fas fa-hdd"></i> 122GB DE ARQUIVOS</span>
+                    <span class="updated">CONTEÚDO ATUALIZADO</span>
+                </div>
+            </div>
+            
+            <!-- Card 8: Cinema -->
+            <div class="content-card">
+                <div class="video-player">
+                    <video controls width="100%">
+                        <source src="joseph.mp4.mp4" type="video/mp4">
+                        Seu navegador não suporta vídeo HTML5.
+                    </video>
+                </div>
+                <div class="card-title"><i class="fas fa-film category-icon"></i> CINEMA EDUCATIVO</div>
+                <div class="card-description">Filmes com valor educativo, documentários premiados e análises cinematográficas para uso pedagógico.</div>
+                <a href="#" class="access-btn">ACESSAR CONTEÚDO</a>
+                <div class="card-meta">
+                    <span class="file-size"><i class="fas fa-hdd"></i> 287GB DE ARQUIVOS</span>
+                    <span class="updated">CONTEÚDO ATUALIZADO</span>
+                </div>
+            </div>
+            
+            <!-- Card 9: Geografia -->
+            <div class="content-card">
+                <div class="video-player">
+                    <video controls width="100%">
+                        <source src="joseph.mp4.mp4" type="video/mp4">
+                        Seu navegador não suporta vídeo HTML5.
+                    </video>
+                </div>
+                <div class="card-title"><i class="fas fa-globe-americas category-icon"></i> GEOGRAFIA COMPLETA</div>
+                <div class="card-description">Material sobre geografia física, humana e cartografia. Inclui mapas interativos e estudos de caso.</div>
+                <a href="#" class="access-btn">ACESSAR CONTEÚDO</a>
+                <div class="card-meta">
+                    <span class="file-size"><i class="fas fa-hdd"></i> 252GB DE ARQUIVOS</span>
+                    <span class="updated">CONTEÚDO ATUALIZADO</span>
+                </div>
+            </div>
+            
+            <!-- Card 10: Biblioteca -->
+            <div class="content-card">
+                <div class="video-player">
+                    <video controls width="100%">
+                        <source src="joseph.mp4.mp4" type="video/mp4">
+                        Seu navegador não suporta vídeo HTML5.
+                    </video>
+                </div>
+                <div class="card-title"><i class="fas fa-boxes category-icon"></i> BIBLIOTECA COMPLETA</div>
+                <div class="card-description">Todos os recursos educacionais combinados em uma coleção abrangente para pesquisa e estudo multidisciplinar.</div>
+                <a href="#" class="access-btn">ACESSAR CONTEÚDO</a>
+                <div class="card-meta">
+                    <span class="file-size"><i class="fas fa-hdd"></i> 800GB DE ARQUIVOS</span>
+                    <span class="updated">CONTEÚDO ATUALIZADO</span>
+                </div>
+            </div>
+            
+            <!-- Card 11: Metodologias -->
+            <div class="content-card">
+                <div class="video-player">
+                    <video controls width="100%">
+                        <source src="joseph.mp4.mp4" type="video/mp4">
+                        Seu navegador não suporta vídeo HTML5.
+                    </video>
+                </div>
+                <div class="card-title"><i class="fas fa-user-graduate category-icon"></i> METODOLOGIAS DE ENSINO</div>
+                <div class="card-description">Recursos para educadores: técnicas pedagógicas, planos de aula, estratégias de avaliação e muito mais.</div>
+                <a href="#" class="access-btn">ACESSAR CONTEÚDO</a>
+                <div class="card-meta">
+                    <span class="file-size"><i class="fas fa-hdd"></i> 25GB DE ARQUIVOS</span>
+                    <span class="updated">CONTEÚDO ATUALIZADO</span>
+                </div>
+            </div>
+            
+            <!-- Card 12: Fotografia -->
+            <div class="content-card">
+                <div class="video-player">
+                    <video controls width="100%">
+                        <source src="joseph.mp4.mp4" type="video/mp4">
+                        Seu navegador não suporta vídeo HTML5.
+                    </video>
+                </div>
+                <div class="card-title"><i class="fas fa-camera category-icon"></i> FOTOGRAFIA E MÍDIA</div>
+                <div class="card-description">Tutoriais de fotografia, edição de imagem, produção de vídeo e criação de conteúdo multimídia educativo.</div>
+                <a href="#" class="access-btn">ACESSAR CONTEÚDO</a>
+                <div class="card-meta">
+                    <span class="file-size"><i class="fas fa-hdd"></i> 76GB DE ARQUIVOS</span>
+                    <span class="updated">CONTEÚDO ATUALIZADO</span>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">Sobre este Projeto</h2>
+        
+        <div class="content-card">
+            <div class="card-title"><i class="fas fa-info-circle category-icon"></i> INFORMAÇÕES DO SITE MODELO</div>
+            <div class="card-description">
+                <p>Este site foi criado como modelo educacional para demonstrar conceitos de desenvolvimento web com HTML, CSS e design responsivo.</p>
+                <p><strong>Características técnicas:</strong></p>
+                <ul>
+                    <li>Layout responsivo que se adapta a dispositivos móveis e desktop</li>
+                    <li>Grid CSS para organização dos cards de conteúdo</li>
+                    <li>Paleta de cores adequada para leitura prolongada</li>
+                    <li>Design de cards interativos com efeitos hover</li>
+                    <li>Ícones Font Awesome para melhor visualização</li>
+                    <li>Vídeos educacionais integrados</li>
+                </ul>
+                <p><strong>Uso educacional:</strong> Este modelo pode ser utilizado para ensinar HTML/CSS, design de interfaces, desenvolvimento front-end e criação de sites com conteúdo apropriado para fins pedagógicos.</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>JOSEPH UNIVERSITY - Biblioteca Digital Educacional</p>
+            <p>© 2024 - Site educacional para demonstração de conceitos web</p>
+            <p><i class="fas fa-exclamation-triangle"></i> Todo o conteúdo deste site é apropriado para ambiente escolar</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Adicionando interatividade simples para o trabalho escolar
+        document.addEventListener('DOMContentLoaded', function() {
+            const accessButtons = document.querySelectorAll('.access-btn');
+            
+            // Para botões que não têm link real (href="#")
+            accessButtons.forEach(button => {
+                if (button.getAttribute('href') === '#') {
+                    button.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const cardTitle = this.closest('.content-card').querySelector('.card-title').textContent;
+                        alert(`Conteúdo: "${cardTitle}"\n\nPara seu trabalho escolar, você pode adicionar links reais nos botões.`);
+                    });
+                }
+            });
+            
+            // Efeito de digitação para o subtítulo
+            const subtitle = document.querySelector('.subtitle');
+            const originalText = subtitle.textContent;
+            subtitle.textContent = '';
+            
+            let i = 0;
+            function typeWriter() {
+                if (i < originalText.length) {
+                    subtitle.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 30);
+                }
+            }
+            
+            // Inicia o efeito de digitação
+            setTimeout(typeWriter, 1000);
+            
+            // Adiciona interatividade nos cards
+            const cards = document.querySelectorAll('.content-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.3)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = 'none';
+                });
+            });
+            
+            console.log('✅ Site carregado com sucesso!');
+            console.log('🎬 ' + document.querySelectorAll('.video-player').length + ' vídeos carregados');
+        });
+    </script>
+</body>
+</html>
